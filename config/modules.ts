@@ -1,0 +1,17 @@
+export const MODULES = {
+  MENU: "MENU",
+  TABLES: "TABLES",
+  CUSTOMER_ORDERING: "CUSTOMER_ORDERING",
+  TABLE_SESSIONS: "TABLE_SESSIONS",
+  WAITER_ORDERING: "WAITER_ORDERING",
+  ORDER_MANAGEMENT: "ORDER_MANAGEMENT",
+  BILLING: "BILLING",
+  PAYMENTS: "PAYMENTS",
+  KITCHEN: "KITCHEN",
+  ANALYTICS: "ANALYTICS",
+  STAFF: "STAFF",
+} as const;
+
+export type ModuleKey = (typeof MODULES)[keyof typeof MODULES];
+
+export const ALL_MODULES: readonly ModuleKey[] = Object.values(MODULES);
