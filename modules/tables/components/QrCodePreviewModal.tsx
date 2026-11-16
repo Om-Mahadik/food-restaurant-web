@@ -22,21 +22,27 @@ export default function QrCodePreviewModal({
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (!table) return;
+    if (!table) {
+      setQrDataUrl("");
+      return;
+    }
 
+    const currentTable = table;
     let mounted = true;
 
     async function generate() {
-      const url = buildTableQrUrl(tenantSlug, table.qrToken);
+      try {
+        const url = buildTableQrUrl(tenantSlug, currentTable.qrToken);
 
-      const dataUrl = await QRCode.toDataURL(url, {
-        width: 600,
-        margin: 3,
-        errorCorrectionLevel: "M",
-      });
+        const dataUrl = await QRCode.toDataURL(url, {
+          width: 600,
+          margin: 3,
+          errorCorrectionLevel: "M",
+        });
 
-      if (mounted) {
-        setQrDataUrl(dataUrl);
+        if (mounted) setQrDataUrl(dataUrl);
+      } catch (error) {
+        console.error("Failed to generate QR code:", error);
       }
     }
 
@@ -49,7 +55,8 @@ export default function QrCodePreviewModal({
 
   if (!table) return null;
 
-  const qrUrl = buildTableQrUrl(tenantSlug, table.qrToken);
+  const currentTable: Table = table;
+  const qrUrl = buildTableQrUrl(tenantSlug, currentTable.qrToken);
 
   async function copyUrl() {
     try {
@@ -63,12 +70,10 @@ export default function QrCodePreviewModal({
         textarea.style.opacity = "0";
 
         document.body.appendChild(textarea);
-
         textarea.focus();
         textarea.select();
 
         document.execCommand("copy");
-
         document.body.removeChild(textarea);
       }
 
@@ -88,7 +93,7 @@ export default function QrCodePreviewModal({
     const link = document.createElement("a");
 
     link.href = qrDataUrl;
-    link.download = `${table.tableCode}-qr.png`;
+    link.download = `${currentTable.tableCode}-qr.png`;
 
     link.click();
   }
@@ -104,7 +109,7 @@ export default function QrCodePreviewModal({
       <!DOCTYPE html>
       <html>
         <head>
-          <title>${table.tableCode} QR Code</title>
+          <title>${currentTable.tableCode} QR Code</title>
           <style>
             body {
               margin: 0;
@@ -136,8 +141,8 @@ export default function QrCodePreviewModal({
         <body>
           <div>
             <img src="${qrDataUrl}" alt="QR Code" />
-            <h1>${table.name || table.tableCode}</h1>
-            <p>${table.zone?.name || "Unassigned"}</p>
+            <h1>${currentTable.name || currentTable.tableCode}</h1>
+            <p>${currentTable.zone?.name || "Unassigned"}</p>
           </div>
         </body>
       </html>
@@ -169,8 +174,8 @@ export default function QrCodePreviewModal({
             </h2>
 
             <p className="mt-0.5 text-[11px] text-[#999999]">
-              {table.name || table.tableCode} ·{" "}
-              {table.zone?.name || "Unassigned"}
+              {currentTable.name || currentTable.tableCode} ·{" "}
+              {currentTable.zone?.name || "Unassigned"}
             </p>
           </div>
 
@@ -189,7 +194,7 @@ export default function QrCodePreviewModal({
             {qrDataUrl ? (
               <img
                 src={qrDataUrl}
-                alt={`${table.tableCode} QR code`}
+                alt={`${currentTable.tableCode} QR code`}
                 className="h-full w-full"
               />
             ) : (
@@ -198,12 +203,12 @@ export default function QrCodePreviewModal({
           </div>
 
           <h3 className="mt-5 text-base font-semibold text-[#222222]">
-            {table.name || table.tableCode}
+            {currentTable.name || currentTable.tableCode}
           </h3>
 
           <p className="mt-1 text-[11px] text-[#999999]">
-            {table.zone?.name || "Unassigned"} · {table.capacity}{" "}
-            {table.capacity === 1 ? "seat" : "seats"}
+            {currentTable.zone?.name || "Unassigned"} · {currentTable.capacity}{" "}
+            {currentTable.capacity === 1 ? "seat" : "seats"}
           </p>
 
           {/* URL */}

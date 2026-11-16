@@ -1,9 +1,9 @@
 export type QRViewMode = "grid" | "list";
 
 export function buildTableQrUrl(tenantSlug: string, qrToken: string): string {
-  if (typeof window !== "undefined") {
-    return `${window.location.origin}/${tenantSlug}/table/${qrToken}`;
-  }
+  const customerAppUrl = (
+    process.env.NEXT_PUBLIC_CUSTOMER_APP_URL || "http://localhost:3000"
+  ).replace(/\/+$/, "");
 
-  return `/${tenantSlug}/table/${qrToken}`;
+  return `${customerAppUrl}/${tenantSlug}/table/${qrToken}`;
 }

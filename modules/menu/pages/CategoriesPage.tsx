@@ -16,11 +16,7 @@ import {
   updateCategory,
 } from "@/modules/menu/services/category.service";
 
-import type {
-  Category,
-  CreateCategoryPayload,
-  UpdateCategoryPayload,
-} from "@/modules/menu/types/category";
+import type { Category } from "@/modules/menu/types/category";
 
 export default function CategoriesPage() {
   const params = useParams<{
@@ -97,9 +93,7 @@ export default function CategoriesPage() {
     setEditingCategory(null);
   }
 
-  async function handleSave(
-    data: CreateCategoryPayload | UpdateCategoryPayload,
-  ) {
+  async function handleSave(data: FormData) {
     if (!token) {
       return;
     }
@@ -122,11 +116,7 @@ export default function CategoriesPage() {
           ),
         );
       } else {
-        const response = await createCategory(
-          tenantSlug,
-          data as CreateCategoryPayload,
-          token,
-        );
+        const response = await createCategory(tenantSlug, data, token);
 
         setCategories((current) =>
           [...current, response.data].sort((a, b) => a.sortOrder - b.sortOrder),
@@ -151,12 +141,13 @@ export default function CategoriesPage() {
     try {
       setError("");
 
+      const formData = new FormData();
+      formData.append("isActive", String(!category.isActive));
+
       const response = await updateCategory(
         tenantSlug,
         category._id,
-        {
-          isActive: !category.isActive,
-        },
+        formData,
         token,
       );
 
