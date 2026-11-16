@@ -24,11 +24,23 @@ import {
 } from "../services/menuItem.service";
 
 import type { Category } from "../types/category";
-import type {
-  CreateMenuItemPayload,
-  MenuItem,
-  UpdateMenuItemPayload,
-} from "../types/menuItem";
+import type { MenuItem } from "../types/menuItem";
+
+const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1"
+)
+  .replace(/\/+$/, "")
+  .replace(/\/api\/v1$/, "");
+
+function getMenuImageUrl(image?: string) {
+  if (!image) return "";
+
+  if (image.startsWith("http://") || image.startsWith("https://")) {
+    return image;
+  }
+
+  return `${API_URL}/${image.replace(/^\/+/, "")}`;
+}
 
 export default function MenuItemsPage() {
   const params = useParams<{ tenantSlug: string }>();
@@ -108,9 +120,7 @@ export default function MenuItemsPage() {
     setEditingItem(null);
   }
 
-  async function handleSaveItem(
-    data: CreateMenuItemPayload | UpdateMenuItemPayload,
-  ) {
+  async function handleSaveItem(data: FormData) {
     if (!session?.token) return;
 
     try {
@@ -121,7 +131,7 @@ export default function MenuItemsPage() {
         const response = await updateMenuItem(
           tenantSlug,
           editingItem._id,
-          data as UpdateMenuItemPayload,
+          data,
           session.token,
         );
 
@@ -131,11 +141,7 @@ export default function MenuItemsPage() {
           ),
         );
       } else {
-        const response = await createMenuItem(
-          tenantSlug,
-          data as CreateMenuItemPayload,
-          session.token,
-        );
+        const response = await createMenuItem(tenantSlug, data, session.token);
 
         setMenuItems((current) => [...current, response.data]);
       }
@@ -157,12 +163,14 @@ export default function MenuItemsPage() {
     try {
       setError("");
 
+      const formData = new FormData();
+
+      formData.append("isAvailable", String(!item.isAvailable));
+
       const response = await updateMenuItem(
         tenantSlug,
         item._id,
-        {
-          isAvailable: !item.isAvailable,
-        },
+        formData,
         session.token,
       );
 
@@ -388,7 +396,7 @@ export default function MenuItemsPage() {
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F4F4F4]">
                         {item.image ? (
                           <img
-                            src={item.image}
+                            src={getMenuImageUrl(item.image)}
                             alt=""
                             className="h-full w-full object-cover"
                           />

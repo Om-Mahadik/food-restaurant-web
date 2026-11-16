@@ -1,11 +1,6 @@
 import { api } from "@/lib/api";
 
-import type {
-  CreateMenuItemPayload,
-  MenuItemResponse,
-  MenuItemsResponse,
-  UpdateMenuItemPayload,
-} from "../types/menuItem";
+import type { MenuItemResponse, MenuItemsResponse } from "../types/menuItem";
 
 function menuItemEndpoint(tenantSlug: string) {
   return `/manage/${tenantSlug}/menu-items`;
@@ -37,20 +32,20 @@ export async function getMenuItemById(
 
 export async function createMenuItem(
   tenantSlug: string,
-  payload: CreateMenuItemPayload,
+  payload: FormData,
   token: string,
 ): Promise<MenuItemResponse> {
   return api<MenuItemResponse>(menuItemEndpoint(tenantSlug), {
     method: "POST",
     token,
-    body: JSON.stringify(payload),
+    body: payload,
   });
 }
 
 export async function updateMenuItem(
   tenantSlug: string,
   menuItemId: string,
-  payload: UpdateMenuItemPayload,
+  payload: FormData,
   token: string,
 ): Promise<MenuItemResponse> {
   return api<MenuItemResponse>(
@@ -58,7 +53,7 @@ export async function updateMenuItem(
     {
       method: "PUT",
       token,
-      body: JSON.stringify(payload),
+      body: payload,
     },
   );
 }
