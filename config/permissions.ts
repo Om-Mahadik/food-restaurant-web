@@ -15,6 +15,9 @@ export const PERMISSIONS = {
   ORDER_VIEW: "order.view",
   ORDER_CREATE: "order.create",
   ORDER_MANAGE: "order.manage",
+
+  RESTAURANT_PROFILE_VIEW: "restaurant-profile.view",
+  RESTAURANT_PROFILE_MANAGE: "restaurant-profile.manage",
 } as const;
 
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

@@ -1,8 +1,12 @@
+import type { TableStatus } from "@/modules/tables/types/table";
+
 interface TableStatusCardProps {
   table: string;
-  status: "available" | "occupied" | "billing";
+  status: TableStatus | "billing";
   guests?: number;
   orderCount?: number;
+  onClick?: () => void;
+  disabled?: boolean;
 }
 
 const STATUS_CONFIG = {
@@ -12,14 +16,24 @@ const STATUS_CONFIG = {
     text: "text-[#438B50]",
     background: "bg-[#F4FAF5]",
   },
-
   occupied: {
     label: "Occupied",
     dot: "bg-[#E76F3C]",
     text: "text-[#C65D30]",
     background: "bg-[#FFF7F3]",
   },
-
+  reserved: {
+    label: "Reserved",
+    dot: "bg-[#D5A936]",
+    text: "text-[#9B781E]",
+    background: "bg-[#FFFCF2]",
+  },
+  maintenance: {
+    label: "Maintenance",
+    dot: "bg-[#999999]",
+    text: "text-[#666666]",
+    background: "bg-[#F5F5F5]",
+  },
   billing: {
     label: "Billing",
     dot: "bg-[#D5A936]",
@@ -33,13 +47,17 @@ export default function TableStatusCard({
   status,
   guests,
   orderCount,
+  onClick,
+  disabled = false,
 }: TableStatusCardProps) {
   const config = STATUS_CONFIG[status];
 
   return (
     <button
       type="button"
-      className="group rounded-xl border border-[#E7E7E4] bg-white p-4 text-left transition hover:-translate-y-0.5 hover:border-[#D8D8D4] hover:shadow-sm"
+      onClick={onClick}
+      disabled={disabled}
+      className="group w-full rounded-xl border border-[#E7E7E4] bg-white p-4 text-left transition hover:-translate-y-0.5 hover:border-[#D8D8D4] hover:shadow-sm disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none"
     >
       <div className="flex items-start justify-between">
         <div>
@@ -66,6 +84,10 @@ export default function TableStatusCard({
           {orderCount} {orderCount === 1 ? "order" : "orders"}
         </p>
       )}
+
+      <p className="mt-3 text-[10px] text-[#AAAAAA]">
+        {disabled ? "Not selectable" : "Tap to manage"}
+      </p>
     </button>
   );
 }

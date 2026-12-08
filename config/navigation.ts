@@ -1,12 +1,12 @@
-import { MODULES, type ModuleKey } from "./modules";
+import { MODULES } from "./modules";
 import { PERMISSIONS, type Permission } from "./permissions";
+import type { ModuleKey } from "./modules";
 
 export type NavigationItem = {
   label: string;
   href: string;
   module?: ModuleKey;
   permission?: Permission;
-
   children?: NavigationItem[];
 };
 
@@ -21,7 +21,6 @@ export const MANAGEMENT_NAVIGATION: NavigationItem[] = [
     href: "/menu",
     module: MODULES.MENU,
     permission: PERMISSIONS.MENU_VIEW,
-
     children: [
       {
         label: "Menu Items",
@@ -46,7 +45,6 @@ export const MANAGEMENT_NAVIGATION: NavigationItem[] = [
     href: "/tables",
     module: MODULES.TABLES,
     permission: PERMISSIONS.TABLE_VIEW,
-
     children: [
       {
         label: "Tables",
@@ -62,6 +60,29 @@ export const MANAGEMENT_NAVIGATION: NavigationItem[] = [
         label: "QR Codes",
         href: "/tables/qr-codes",
         permission: PERMISSIONS.TABLE_MANAGE,
+      },
+    ],
+  },
+
+  {
+    label: "Storefront",
+    href: "/storefront",
+    permission: PERMISSIONS.RESTAURANT_PROFILE_VIEW,
+    children: [
+      {
+        label: "Restaurant Profile",
+        href: "/storefront/profile",
+        permission: PERMISSIONS.RESTAURANT_PROFILE_VIEW,
+      },
+      {
+        label: "Photos & Branding",
+        href: "/storefront/photos",
+        permission: PERMISSIONS.RESTAURANT_PROFILE_MANAGE,
+      },
+      {
+        label: "Promotions",
+        href: "/storefront/promotions",
+        permission: PERMISSIONS.RESTAURANT_PROFILE_MANAGE,
       },
     ],
   },

@@ -37,7 +37,7 @@ export default function OperationsPage() {
 
   return (
     <OperationalShell>
-      <WaiterOperationsPage />
+      <WaiterOperationsPage tenantSlug={params.tenantSlug} />
     </OperationalShell>
   );
 }

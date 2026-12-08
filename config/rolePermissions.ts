@@ -18,6 +18,9 @@ export const ROLE_PERMISSIONS: Record<string, readonly Permission[]> = {
     "order.view",
     "order.create",
     "order.manage",
+
+    "restaurant-profile.view",
+    "restaurant-profile.manage",
   ],
 
   manager: [
@@ -36,6 +39,9 @@ export const ROLE_PERMISSIONS: Record<string, readonly Permission[]> = {
     "order.view",
     "order.create",
     "order.manage",
+
+    "restaurant-profile.view",
+    "restaurant-profile.manage",
   ],
 
   waiter: [

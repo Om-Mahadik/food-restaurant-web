@@ -12,6 +12,7 @@ import {
   Menu as MenuIcon,
   Users,
   Utensils,
+  Store,
 } from "lucide-react";
 
 import { MANAGEMENT_NAVIGATION } from "@/config/navigation";
@@ -25,6 +26,7 @@ const NAVIGATION_ICONS = {
   Staff: Users,
   Billing: CreditCard,
   Analytics: BarChart3,
+  Storefront: Store,
 } as const;
 
 export default function ManagementNavigation() {
@@ -101,9 +103,7 @@ export default function ManagementNavigation() {
 
         const isActive = isDashboard
           ? pathname === `/${tenantSlug}`
-          : hasChildren
-            ? pathname === href
-            : pathname === href || pathname.startsWith(`${href}/`);
+          : pathname === href || pathname.startsWith(`${href}/`);
 
         const Icon =
           NAVIGATION_ICONS[item.label as keyof typeof NAVIGATION_ICONS] ??
