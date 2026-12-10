@@ -17,10 +17,10 @@ export default function RestaurantShell({ children }: RestaurantShellProps) {
         <ManagementSidebar />
 
         <div className="min-w-0 flex-1">
-          <ManagementTopbar />
+          <ManagementTopbar onOpenMobileNavigation={() => {}} />
 
           <main className="min-h-[calc(100vh-64px)] bg-white p-4 pb-28 sm:min-h-[calc(100vh-72px)] sm:p-6 sm:pb-8 md:p-8">
-            <div className="mx-auto max-w-[1500px]">{children}</div>
+            <div className="mx-auto w-full max-w-[1500px]">{children}</div>
           </main>
         </div>
       </div>
