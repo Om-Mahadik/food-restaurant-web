@@ -18,6 +18,9 @@ export const PERMISSIONS = {
 
   RESTAURANT_PROFILE_VIEW: "restaurant-profile.view",
   RESTAURANT_PROFILE_MANAGE: "restaurant-profile.manage",
+
+  BANNER_VIEW: "banner.view",
+  BANNER_MANAGE: "banner.manage",
 } as const;
 
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

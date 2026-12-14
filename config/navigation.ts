@@ -70,6 +70,11 @@ export const MANAGEMENT_NAVIGATION: NavigationItem[] = [
     permission: PERMISSIONS.RESTAURANT_PROFILE_VIEW,
     children: [
       {
+        label: "Banners",
+        href: "/storefront/banners",
+        permission: PERMISSIONS.BANNER_VIEW,
+      },
+      {
         label: "Restaurant Profile",
         href: "/storefront/profile",
         permission: PERMISSIONS.RESTAURANT_PROFILE_VIEW,
